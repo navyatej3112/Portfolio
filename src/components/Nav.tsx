@@ -12,7 +12,6 @@ const LINKS = [
   { id: 'projects', label: 'Projects' },
   { id: 'education', label: 'Education' },
   { id: 'contact', label: 'Contact' },
-  { id: 'resume', label: 'Resume' },
 ]
 
 function NavLink({

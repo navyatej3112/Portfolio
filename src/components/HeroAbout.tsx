@@ -14,6 +14,7 @@ import {
   MapPin,
   Database,
   Cpu,
+  Music,
 } from 'lucide-react'
 import { profile } from '../data/profile'
 import { publicUrl } from '../utils/baseUrl'
@@ -24,6 +25,7 @@ const HOBBY_ICONS: Record<string, React.ComponentType<{ size?: number; className
   code: Code,
   zap: Zap,
   map: MapPin,
+  music: Music,
 }
 
 export function HeroAbout() {

@@ -5,7 +5,6 @@ import { Experience } from './components/Experience'
 import { Projects } from './components/Projects'
 import { Education } from './components/Education'
 import { Contact } from './components/Contact'
-import { Resume } from './components/Resume'
 import { Footer } from './components/Footer'
 import { ThemeProvider } from './context/ThemeContext'
 
@@ -21,7 +20,6 @@ function App() {
           <Projects />
           <Education />
           <Contact />
-          <Resume />
         </main>
         <Footer />
       </div>

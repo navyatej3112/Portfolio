@@ -7,7 +7,6 @@ const SECTION_IDS = [
   'projects',
   'education',
   'contact',
-  'resume',
 ]
 
 export function useActiveSection() {
