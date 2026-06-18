@@ -57,9 +57,12 @@ export function Nav() {
   }
 
   return (
-    <header className="sticky top-0 z-50 glass-card border-b border-[var(--color-card-border)] backdrop-blur-md bg-[var(--color-bg)]/80">
+    <header className="sticky top-0 z-50 glass-strong border-b border-[var(--color-card-border)]">
       <nav className="max-w-5xl mx-auto px-5 sm:px-6 flex items-center justify-between h-14" aria-label="Main navigation">
-        <a href="#hero" className="font-semibold text-[var(--color-fg)] truncate">
+        <a href="#hero" className="group inline-flex items-center gap-2 font-semibold text-[var(--color-fg)] truncate">
+          <span className="inline-flex h-7 w-7 items-center justify-center rounded-lg text-sm font-bold text-white bg-gradient-to-br from-[var(--color-accent)] to-[var(--color-accent-2)] shadow-[0_4px_12px_-4px_var(--color-glow)]">
+            {profile.name.split(' ').map((w) => w[0]).join('')}
+          </span>
           {profile.name.split(' ')[0]}
         </a>
 
