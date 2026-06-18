@@ -3,6 +3,8 @@ import { motion } from 'framer-motion'
 import { Github, ExternalLink, MapPin, Activity, Timer, BarChart3, MessageSquare, ChevronRight } from 'lucide-react'
 import { profile } from '../data/profile'
 import type { ProjectItem } from '../data/profile'
+import { SectionHeading } from './SectionHeading'
+import { SpotlightCard } from './SpotlightCard'
 
 const FILTERS = ['All', 'AI/ML', 'Full Stack', 'Data', 'Systems']
 
@@ -22,33 +24,27 @@ function getAccentBorderColor(tags: string[]): string {
   return 'rgba(245, 158, 11, 0.75)'
 }
 
-/** Tech pill variants (2–3 accent variants) */
-function getPillVariant(i: number) {
-  const v = i % 3
-  if (v === 0) return 'bg-[var(--color-accent)]/15 text-[var(--color-accent)] border-[var(--color-accent)]/30'
-  if (v === 1) return 'bg-[var(--color-bg)]/90 text-[var(--color-fg-muted)] border-[var(--color-card-border)]'
-  return 'bg-[var(--color-card)] text-[var(--color-fg)] border-[var(--color-card-border)]'
-}
-
 function ProjectCard({ project, index }: { project: ProjectItem; index: number }) {
   const githubHref = project.links?.github ?? project.githubUrl ?? '#'
   const Icon = PROJECT_ICONS[project.iconKey ?? 'messageSquare'] ?? MessageSquare
 
   return (
-    <motion.article
+    <motion.div
       initial={{ opacity: 0, y: 20 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
       transition={{ delay: index * 0.05 }}
-      whileHover={{ y: -4 }}
-      className="group relative rounded-xl overflow-hidden border border-white/10 bg-white/[0.03] hover:border-[var(--color-accent)]/40 hover:shadow-[0_0_20px_rgba(124,58,237,0.1)] transition-all duration-300"
-      style={{ borderLeftWidth: 4, borderLeftStyle: 'solid', borderLeftColor: getAccentBorderColor(project.tags) } as React.CSSProperties}
     >
+      <SpotlightCard
+        as="article"
+        className="group glass-card-project card-hover rounded-2xl overflow-hidden h-full flex flex-col"
+        style={{ borderLeftWidth: 3, borderLeftStyle: 'solid', borderLeftColor: getAccentBorderColor(project.tags) } as React.CSSProperties}
+      >
       <a
         href={githubHref}
         target="_blank"
         rel="noopener noreferrer"
-        className="block p-5 focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--color-bg)] rounded-xl"
+        className="relative z-10 block p-5 rounded-2xl"
       >
         {/* Top row: icon badge, title, date, primary link cue */}
         <div className="flex flex-wrap items-center gap-3 mb-3">
@@ -90,11 +86,8 @@ function ProjectCard({ project, index }: { project: ProjectItem; index: number }
           ))}
         </ul>
         <div className="mt-4 flex flex-wrap gap-2">
-          {project.tech.map((t, i) => (
-            <span
-              key={t}
-              className={`px-2.5 py-1 text-xs font-medium rounded-full border ${getPillVariant(i)}`}
-            >
+          {project.tech.map((t) => (
+            <span key={t} className="chip">
               {t}
             </span>
           ))}
@@ -102,7 +95,7 @@ function ProjectCard({ project, index }: { project: ProjectItem; index: number }
       </a>
 
       {/* Secondary links (stop propagation so card click doesn't fire) */}
-      <div className="px-5 pb-5 pt-0 flex flex-wrap items-center gap-3">
+      <div className="relative z-10 mt-auto px-5 pb-5 pt-0 flex flex-wrap items-center gap-3 border-t border-[var(--color-card-border)] pt-4 mx-0">
         <a
           href={project.links?.github ?? project.githubUrl}
           target="_blank"
@@ -135,7 +128,8 @@ function ProjectCard({ project, index }: { project: ProjectItem; index: number }
           </a>
         )}
       </div>
-    </motion.article>
+      </SpotlightCard>
+    </motion.div>
   )
 }
 
@@ -153,45 +147,40 @@ export function Projects() {
       className="section-padding py-16 md:py-24 px-5 sm:px-6 max-w-5xl mx-auto scroll-mt-20"
       aria-labelledby="projects-heading"
     >
-      <motion.div
-        initial={{ opacity: 0, y: 24 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, margin: '-80px' }}
-        transition={{ duration: 0.5 }}
-      >
-        <h2 id="projects-heading" className="section-title text-2xl sm:text-3xl font-bold text-[var(--color-fg)]">
-          Projects
-        </h2>
-        <p className="mt-2 text-[var(--color-fg-muted)] section-body">Selected work and side projects.</p>
+      <SectionHeading
+        id="projects-heading"
+        eyebrow="Selected work"
+        title="Projects"
+        subtitle="Backend, full-stack, and AI systems I've designed and shipped."
+      />
 
-        <div className="mt-6 flex flex-wrap gap-2" role="tablist" aria-label="Filter projects">
-          {FILTERS.map((f) => (
-            <button
-              key={f}
-              type="button"
-              onClick={() => setFilter(f)}
-              role="tab"
-              aria-selected={filter === f}
-              className={`px-4 py-2.5 rounded-lg text-sm font-medium transition-colors min-h-[44px] sm:min-h-0 ${
-                filter === f
-                  ? 'bg-[var(--color-accent)] text-white'
-                  : 'glass-card border border-[var(--color-card-border)] text-[var(--color-fg-muted)] hover:text-[var(--color-fg)]'
-              }`}
-            >
-              {f}
-            </button>
-          ))}
-        </div>
+      <div className="mt-7 flex flex-wrap gap-2" role="tablist" aria-label="Filter projects">
+        {FILTERS.map((f) => (
+          <button
+            key={f}
+            type="button"
+            onClick={() => setFilter(f)}
+            role="tab"
+            aria-selected={filter === f}
+            className={`px-4 py-2 rounded-lg text-sm font-medium transition-all min-h-[44px] sm:min-h-0 cursor-pointer ${
+              filter === f
+                ? 'btn-primary'
+                : 'glass-card text-[var(--color-fg-muted)] hover:text-[var(--color-fg)]'
+            }`}
+          >
+            {f}
+          </button>
+        ))}
+      </div>
 
-        <div className="mt-8 grid sm:grid-cols-2 gap-6">
-          {filtered.map((project, i) => (
-            <ProjectCard key={project.title} project={project} index={i} />
-          ))}
-        </div>
-        {filtered.length === 0 && (
-          <p className="text-[var(--color-fg-muted)] py-8 section-body">No projects in this category.</p>
-        )}
-      </motion.div>
+      <div className="mt-8 grid sm:grid-cols-2 gap-6 items-stretch">
+        {filtered.map((project, i) => (
+          <ProjectCard key={project.title} project={project} index={i} />
+        ))}
+      </div>
+      {filtered.length === 0 && (
+        <p className="text-[var(--color-fg-muted)] py-8 section-body">No projects in this category.</p>
+      )}
     </section>
   )
 }

@@ -57,42 +57,38 @@ export function HeroAbout() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5 }}
         >
-          <div className="flex flex-wrap items-center gap-3 mb-4">
-            <motion.span
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium bg-[var(--color-accent)]/20 text-[var(--color-accent)] border border-[var(--color-accent)]/30"
-              animate={{ opacity: [1, 0.88, 1] }}
-              transition={{ duration: 2.5, repeat: Infinity, ease: 'easeInOut' }}
-            >
-              <span className="relative flex h-2 w-2">
-                <span className="absolute inline-flex h-full w-full rounded-full bg-[var(--color-accent)] opacity-75 animate-ping" />
-                <span className="relative inline-flex h-2 w-2 rounded-full bg-[var(--color-accent)]" />
-              </span>
-              {profile.statusBadge}
-            </motion.span>
-            <a
-              href={publicUrl(profile.resumePath)}
-              download
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-[var(--color-accent)] text-white font-semibold hover:bg-[var(--color-accent-hover)] transition-colors shadow-lg shadow-[var(--color-accent)]/25"
-            >
-              <FileDown size={18} /> Download Resume
-            </a>
-          </div>
+          <motion.span
+            className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-medium glass-card text-[var(--color-accent)] mb-5"
+            animate={{ opacity: [1, 0.85, 1] }}
+            transition={{ duration: 2.5, repeat: Infinity, ease: 'easeInOut' }}
+          >
+            <span className="relative flex h-2 w-2">
+              <span className="absolute inline-flex h-full w-full rounded-full bg-[var(--color-accent)] opacity-75 animate-ping" />
+              <span className="relative inline-flex h-2 w-2 rounded-full bg-[var(--color-accent)]" />
+            </span>
+            {profile.statusBadge}
+          </motion.span>
 
-          <p className="text-sm font-medium text-[var(--color-accent)] mb-1">Hi, I&apos;m {profile.name.split(' ')[0]}</p>
-          <h1 id="hero-heading" className="section-title text-4xl sm:text-5xl font-bold text-[var(--color-fg)] tracking-tight">
-            {profile.name}
+          <p className="text-sm font-medium text-[var(--color-accent)] mb-2">Hi, I&apos;m {profile.name.split(' ')[0]}</p>
+          <h1 id="hero-heading" className="section-title text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight">
+            <span className="gradient-text">{profile.name}</span>
           </h1>
-          <p className="mt-3 text-lg text-[var(--color-fg)] font-medium max-w-xl">{profile.heroHeadline}</p>
-          <p className="mt-1 text-base text-[var(--color-fg-muted)] max-w-xl section-body">{profile.heroSubheadline}</p>
+          <p className="mt-2 text-base font-semibold text-[var(--color-fg-muted)]">{profile.headline}</p>
+          <p className="mt-4 text-lg text-[var(--color-fg)] font-medium max-w-xl">{profile.heroHeadline}</p>
+          <p className="mt-1.5 text-base text-[var(--color-fg-muted)] max-w-xl section-body">{profile.heroSubheadline}</p>
 
           <p className="mt-5 text-[var(--color-fg-muted)] section-body max-w-xl">{profile.aboutParagraph1}</p>
           <p className="mt-3 text-[var(--color-fg-muted)] section-body max-w-xl">{profile.aboutParagraph2}</p>
 
-          <div className="mt-6 flex flex-wrap gap-3">
-            <a
-              href="#projects"
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg glass-card border border-[var(--color-card-border)] text-[var(--color-fg)] font-medium hover:border-[var(--color-accent)]/40 transition-colors"
-            >
+          {/* Primary CTAs */}
+          <div className="mt-7 flex flex-wrap gap-3">
+            <a href={publicUrl(profile.resumePath)} download className="btn btn-primary">
+              <FileDown size={18} /> Download Resume
+            </a>
+            <a href="#contact" className="btn btn-ghost">
+              <Mail size={17} /> Get in touch
+            </a>
+            <a href="#projects" className="btn btn-ghost">
               View Projects <ArrowRight size={16} />
             </a>
           </div>
@@ -140,7 +136,7 @@ export function HeroAbout() {
             {profile.coreExpertise.map((item) => (
               <div
                 key={item.label}
-                className="glass-card rounded-lg p-3 border border-[var(--color-card-border)]"
+                className="glass-card card-hover rounded-xl p-3.5"
               >
                 <p className="text-xs font-semibold text-[var(--color-accent)] uppercase tracking-wide">{item.label}</p>
                 <p className="text-sm text-[var(--color-fg-muted)] mt-0.5 section-body">{item.line}</p>
@@ -173,21 +169,21 @@ export function HeroAbout() {
           transition={{ duration: 0.5, delay: 0.1 }}
         >
           <motion.div
-            className="relative w-48 h-48 sm:w-56 sm:h-56 mx-auto lg:mx-0 rounded-2xl overflow-hidden glass-card border-2 border-[var(--color-card-border)] shrink-0"
+            className="relative w-48 h-48 sm:w-56 sm:h-56 mx-auto lg:mx-0 rounded-2xl overflow-hidden glass-strong p-1.5 shrink-0 shadow-[var(--shadow-lift)]"
             animate={{ y: [0, -8, 0] }}
             transition={{ duration: 6, repeat: Infinity, ease: 'easeInOut' }}
           >
             <img
               src={publicUrl(profile.profileImagePath)}
               alt={`${profile.name} — headshot`}
-              className="w-full h-full object-cover"
+              className="w-full h-full object-cover rounded-xl"
               width={224}
               height={224}
             />
           </motion.div>
 
           <motion.div
-            className="glass-card rounded-xl p-4 border border-[var(--color-card-border)]"
+            className="glass-card rounded-xl p-4"
             animate={{ y: [0, 6, 0] }}
             transition={{ duration: 7, repeat: Infinity, ease: 'easeInOut', delay: 0.5 }}
           >
